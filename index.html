@@ -285,6 +285,9 @@ html.gate-lock #gate-out{display:none}
   .ztab{display:flex;align-items:center;gap:4px;pointer-events:auto;cursor:pointer;background:rgba(12,15,23,.88);border:1px solid #f4c430;border-radius:2px;padding:2px 6px 2px 2px;font-family:var(--f-mono);font-size:10px;color:#f4c430;white-space:nowrap;}
   .ztab svg{width:16px;height:16px;display:block;}
   .ztab:hover{background:#f4c430;color:#0c0f17;}
+  .zhid{display:flex;align-items:center;gap:2px;background:#c62828;border:1px solid #fff;border-radius:2px;padding:1px 4px 1px 1px;font-family:var(--f-mono);font-size:10px;font-weight:600;color:#fff;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.5);}
+  .zhid svg{width:14px;height:14px;display:block;}
+  .zext svg{width:15px;height:15px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));}
   .zrisk svg{width:20px;height:19px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55));}
   .zboc svg{width:20px;height:20px;} .zesp svg{width:14px;height:14px;} .zesp2 svg{width:22px;height:13px;} .zsal svg{width:16px;height:16px;} .zdea svg{width:18px;height:18px;}
   .zpe{display:flex;align-items:center;gap:5px;background:#1E8E4A;color:#ffffff;border:1.5px solid #ffffff;border-radius:2px;padding:2px 7px 2px 3px;font-family:var(--f-mono);font-size:11px;}
@@ -1903,6 +1906,10 @@ window.CIRCUITO_TEXTOS = {
     dea:'<svg viewBox="0 0 18 18" aria-hidden="true"><rect x=".7" y=".7" width="16.6" height="16.6" rx="4" fill="#D7263D" stroke="#fff" stroke-width="1.2"/><path d="M9 14.2S3.8 11.1 3.8 7.6A2.7 2.7 0 0 1 9 6.3a2.7 2.7 0 0 1 5.2 1.3C14.2 11.1 9 14.2 9 14.2z" fill="#fff"/><path d="M8.6 7.4 7.4 10h2.1l-1 2.6" stroke="#D7263D" stroke-width="1.1" fill="none" stroke-linejoin="round"/></svg>',
     pe:'<svg viewBox="0 0 18 18" aria-hidden="true"><rect x=".7" y=".7" width="16.6" height="16.6" rx="2" fill="#1E8E4A" stroke="#fff" stroke-width="1.2"/><path d="M4.5 4.5l3 3M13.5 4.5l-3 3M4.5 13.5l3-3M13.5 13.5l-3-3" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="9" r="1.4" fill="#fff"/></svg>'
   };
+  ZSVG.hid = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x=".5" y=".5" width="15" height="15" rx="3" fill="#c62828"/><rect x="5" y="1.2" width="6" height="2" rx="1" fill="#fff"/><path d="M4.3 4.2h7.4v2H4.3z" fill="#fff"/><path d="M5 6.2h6v6.6H5z" fill="#ffcdd2" stroke="#fff" stroke-width=".8"/><path d="M2.4 7.6h2.6v2.6H2.4zM11 7.6h2.6v2.6H11z" fill="#fff"/><path d="M3.8 12.8h8.4v2H3.8z" fill="#fff"/></svg>';
+  function extSvg(c){ return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x=".5" y=".5" width="15" height="15" rx="3" fill="' + c + '" stroke="#fff" stroke-width="1"/><path d="M6.4 2.6h3v1.4h-3z" fill="#fff"/><path d="M9.4 3.3h2.4l.8 1.4" fill="none" stroke="#fff" stroke-width="1"/><rect x="5.6" y="4.4" width="4.6" height="9.4" rx="1.6" fill="#fff"/></svg>'; }
+  var EXT_TIPOS = [['ABC', '#d32f2f'], ['BC', '#1e88e5'], ['AK', '#2e9d4a']];
+  ZSVG.ext = extSvg('#d32f2f');
   var ZC_LAYERS = [
     { sec:'Circulación' },
     { id:'t1', name:'Camiones T1', color:'#7030A0', img:true, def:true },
@@ -1923,6 +1930,9 @@ window.CIRCUITO_TEXTOS = {
     { id:'pe', name:'Puntos de encuentro', icon:'pe' },
     { id:'salidas', name:'Salidas de emergencia', icon:'sal' },
     { id:'dea', name:'Desfibriladores', icon:'dea' },
+    { sec:'Red de incendio' },
+    { id:'hid', name:'Hidrantes (79)', icon:'hid', def:false },
+    { id:'ext', name:'Extintores (108) · ABC rojo, BC azul, AK verde', icon:'ext', def:false },
     { sec:'Tableros eléctricos' },
     { id:'tab', name:'Tableros eléctricos (77) · candado', icon:'tab', def:false },
     { sec:'Riesgos (sectorización)' },
@@ -1976,6 +1986,12 @@ window.CIRCUITO_TEXTOS = {
   ZC_MARK.e180.forEach(function(p){ addZTag('espejos', 'zesp2', ZSVG.e180, p[0], p[1], 3, 'Espejo 180°'); });
   ZC_MARK.sal.forEach(function(p){ addZTag('salidas', 'zsal', ZSVG.sal, p[0], p[1], 3, 'Salida de emergencia'); });
   ZC_MARK.dea.forEach(function(p){ addZTag('dea', 'zdea', ZSVG.dea, p[0], p[1], 4, 'Desfibrilador'); });
+  /* Hidrantes de la red de incendio: [N°, x, y] en pixeles del plano (ubicación aproximada, tomada del plano de hidrantes) */
+  var HIDRANTES = [[1,275,190],[2,409,185],[3,436,394],[4,436,496],[5,436,600],[6,326,212],[7,362,162],[8,228,145],[9,323,114],[10,677,91],[11,795,61],[12,798,138],[13,1004,61],[14,1125,193],[15,1208,156],[16,1209,205],[17,1309,196],[18,1410,161],[19,1454,63],[20,1287,108],[21,1338,290],[22,1370,387],[23,1370,513],[24,1336,435],[25,1336,499],[26,1336,568],[27,1336,656],[28,1158,656],[29,1240,568],[30,1132,561],[31,1032,561],[32,939,561],[33,939,476],[34,1032,476],[35,1132,476],[36,1239,482],[37,1240,352],[38,1240,292],[39,1132,345],[40,1132,289],[41,1032,345],[42,1032,289],[43,939,345],[44,939,289],[45,823,345],[46,823,289],[47,823,476],[48,823,561],[49,732,561],[50,732,476],[51,732,345],[52,732,289],[53,630,289],[54,630,345],[55,630,476],[56,630,561],[57,520,564],[58,520,478],[59,520,348],[60,520,290],[61,446,290],[62,447,348],[63,451,478],[64,451,537],[65,462,653],[66,538,724],[67,608,653],[68,760,656],[69,863,656],[70,974,659],[71,1350,757],[72,1160,724],[73,984,724],[74,280,498],[75,284,648],[76,320,668],[77,291,807],[78,244,860],[79,1151,84]];
+  /* Extintores: [tipo (0 ABC, 1 BC, 2 AK), x, y] en pixeles del plano (ubicación aproximada, tomada del plano de extintores) */
+  var EXTINTORES = [[0,1383,61],[0,1356,63],[0,1404,63],[0,1381,139],[0,1175,145],[0,1418,146],[0,1261,148],[0,351,173],[0,399,173],[0,409,173],[0,439,173],[0,210,187],[0,259,189],[0,310,189],[0,1173,192],[0,1264,197],[0,1378,205],[0,1406,204],[0,317,209],[0,442,291],[0,530,291],[0,632,290],[0,733,291],[0,834,291],[0,934,291],[0,1034,291],[0,1135,291],[0,1235,291],[0,1336,291],[0,338,389],[0,632,351],[0,442,351],[0,530,351],[0,735,351],[0,835,351],[0,936,351],[0,1036,351],[0,1137,351],[0,1237,351],[0,1338,351],[0,306,425],[0,324,430],[0,309,450],[0,325,449],[0,436,430],[0,324,492],[0,276,508],[0,431,460],[0,435,474],[0,1239,474],[0,1138,476],[0,442,476],[0,533,477],[0,634,477],[0,736,477],[0,837,477],[0,936,477],[0,1037,477],[0,1339,477],[0,435,510],[0,273,591],[0,442,548],[0,530,548],[0,632,548],[0,735,548],[0,836,548],[0,936,548],[0,1037,548],[0,1239,548],[0,1340,548],[0,435,564],[0,322,648],[0,1358,603],[0,435,613],[0,435,657],[0,473,666],[0,505,667],[0,654,667],[0,683,665],[0,945,667],[0,1339,667],[0,915,668],[0,1248,669],[0,276,707],[0,1013,672],[0,1036,673],[0,1153,671],[0,690,687],[0,698,687],[0,510,688],[0,324,753],[0,711,768],[0,741,775],[0,591,778],[0,1414,779],[0,1332,786],[0,1340,791],[0,480,798],[0,1356,798],[0,418,819],[0,1382,811],[0,276,829],[0,1370,832],[0,326,859],[0,328,891],[1,395,189],[1,435,486],[2,435,498]];
+  EXTINTORES.forEach(function(e){ var t = EXT_TIPOS[e[0]]; addZTag('ext', 'zext', extSvg(t[1]), e[1], e[2], 2.5, 'Extintor ' + t[0]); });
+  HIDRANTES.forEach(function(h){ addZTag('hid', 'zhid', ZSVG.hid + '<span>' + h[0] + '</span>', h[1], h[2], 3, 'Hidrante ' + h[0]); });
   ZC_MARK.pe.forEach(function(p){
     addZTag('pe', 'zpe', ZSVG.pe + '<span><b>' + p[0] + '</b>' + (p[1] ? ' · ' + p[1] : '') + '</span>', p[2], p[3], 6, 'Punto de encuentro ' + p[0]);
   });
