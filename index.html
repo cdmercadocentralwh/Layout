@@ -1151,7 +1151,8 @@ window.CIRCUITO_TEXTOS = {
       [938, 215, 944, 279],    /* cruce del dock 16 a la playa de chasis */
       [806, 215, 812, 279],    /* cruce del dock 12 (oficina) a la playa de chasis */
       [569, 215, 575, 279],    /* cruce de los docks 4 y 5 a la playa de chasis */
-      [1378, 279, 1422, 284]   /* despues del dock 28: cruce de la calle, del descanso al pasto de enfrente */
+      [1378, 279, 1422, 284],  /* despues del dock 28: cruce de la calle, del descanso al pasto de enfrente */
+      [341, 342, 416, 348]     /* oeste: cruce de la calle hacia Expedicion */
     ];
     function zebra(r){
       var x0 = X(r[0]), x1 = X(r[2]), z0 = Z(r[1]), z1 = Z(r[3]), along = (x1 - x0) >= (z1 - z0);
@@ -1168,6 +1169,9 @@ window.CIRCUITO_TEXTOS = {
     /* Despues del dock 28: descanso chico y pasillo hasta la calle, senda cruzando la calle,
        y del otro lado pasto con un caminito hasta el Sorting (la gente no camina por la calle) */
     [[1358, 276, 1372, 286], [1372, 279, 1378, 284], [1422, 212, 1428, 284]].forEach(function(r){ pbox(solid, r, 0, 0.47, 0xb9bcc0); });
+    /* Oeste: vereda pegada a la pared del edificio de servicios, con el pasto al costado, y rampa amarilla a la salida */
+    pbox(solid, [416, 342, 443, 349], 0, 0.47, 0xb9bcc0);
+    pbox(solid, [443, 342, 446.5, 349], 0, 0.3, 0xf2c200);
     /* 121 posiciones de staging: 1 a 92 chasis (docks 1-21), 93 a 121 descarga de semis (docks 22-28) */
     dashes(1116, 343, 1116, 398, 0.4, 0xf2f2f2, 3);
 
@@ -2061,7 +2065,7 @@ window.CIRCUITO_TEXTOS = {
     return t;
   }
   /* senda peatonal roja y blanca, en franjas diagonales como en el piso */
-  var ZC_SENDA = [[446, 412, 1354, 420], [452, 209, 1066, 215], [938, 215, 944, 279], [806, 215, 812, 279], [569, 215, 575, 279], [1378, 279, 1422, 284]], sendaTex = null;
+  var ZC_SENDA = [[446, 412, 1354, 420], [452, 209, 1066, 215], [938, 215, 944, 279], [806, 215, 812, 279], [569, 215, 575, 279], [1378, 279, 1422, 284], [341, 342, 416, 348]], sendaTex = null;
   function sendaTexture(){
     if(sendaTex) return sendaTex;
     var c = document.createElement('canvas'); c.width = c.height = 64;
