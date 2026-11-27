@@ -1406,7 +1406,9 @@ window.CIRCUITO_TEXTOS = {
       line(c - 6.6, y0, c - 6.6, y1, 0.45, 0xd4232b);
       line(c + 6.6, y0, c + 6.6, y1, 0.45, 0xd4232b);
       line(c - 6.6, y0, c + 6.6, y0, 0.5, 0x2fbf4a);
-      if(i === 0 || i === 3 || i === 4 || i === 7) truck(c, i < 2 ? 178 : 176, -Math.PI / 2, 'semi');
+      /* los dos primeros docks (largos) son de semis; el resto es descarga de chasis */
+      if(i === 0) truck(c, 178, -Math.PI / 2, 'semi');
+      if(i === 3 || i === 4 || i === 7) truck(c, 184, -Math.PI / 2, 'chasis');
     });
     roofOn([1052, 136, 1339, 196], 7.4, 0xdfe4ea);
     for(var ux = 1052; ux <= 1339; ux += 41){ post(ux, 137, 7.4, 0.4, STEEL); post(ux, 195, 7.4, 0.4, STEEL); }
@@ -1927,7 +1929,7 @@ window.CIRCUITO_TEXTOS = {
      ============================================================ */
   var zcMode = null, zcOn = false, ZTAGS = [], ZT = {}, ZC_ON = {}, zcTex = {}, zcReady = {};
   var zcGroup = new THREE.Group(); scene.add(zcGroup);
-  var ZR_MARK = Object.assign({"ihm": [[459, 224], [564, 224], [683, 224], [792, 224], [895, 224], [1093, 224], [1281, 156], [1327, 198], [1410, 198], [369, 375], [433, 407], [587, 407], [770, 410], [1059, 402], [1168, 407], [1288, 402], [486, 673], [674, 673], [939, 673], [1048, 673], [1205, 673], [1288, 673], [1370, 794]], "zseg": [[533, 295], [629, 295], [725, 290], [825, 292], [922, 292], [1017, 292], [1128, 295], [1225, 295], [1141, 226], [1209, 226]]}, {"r_circ": [[1305, 69], [1158, 195], [622, 315], [863, 315], [1116, 315], [652, 613], [1057, 611], [1304, 829]], "r_atrap": [[649, 690], [895, 688]], "r_corte": [[1419, 193], [837, 505]], "r_conf": [[375, 51], [499, 51], [1492, 67], [1495, 205], [1203, 825], [1457, 858], [349, 779]], "r_expl": [[408, 659], [468, 680], [435, 725], [394, 777], [564, 785]], "r_sust": [[411, 474], [599, 690], [976, 690]], "r_ergo": [[741, 523], [1114, 471]], "r_elec": [[404, 604], [747, 684], [159, 773]], "r_cam": [[461, 140], [568, 140], [794, 127], [557, 245], [970, 248], [175, 289], [844, 746], [1425, 474]], "r_caida": [[1382, 88], [287, 302], [784, 474], [1444, 616]]});
+  var ZR_MARK = Object.assign({"ihm": [[459, 224], [564, 224], [683, 224], [792, 224], [895, 224], [1093, 224], [1281, 156], [1327, 198], [1410, 198], [369, 375], [433, 407], [587, 407], [770, 410], [1059, 402], [1168, 407], [1288, 402], [486, 673], [674, 673], [939, 673], [1048, 673], [1205, 673], [1288, 673], [1370, 794]], "zseg": [[533, 295], [629, 295], [725, 290], [825, 292], [922, 292], [1017, 292], [1128, 295], [1225, 295], [1147, 190], [1243, 190]]}, {"r_circ": [[1305, 69], [1158, 195], [622, 315], [863, 315], [1116, 315], [652, 613], [1057, 611], [1304, 829]], "r_atrap": [[649, 690], [895, 688]], "r_corte": [[1419, 193], [837, 505]], "r_conf": [[375, 51], [499, 51], [1492, 67], [1495, 205], [1203, 825], [1457, 858], [349, 779]], "r_expl": [[408, 659], [468, 680], [435, 725], [394, 777], [564, 785]], "r_sust": [[411, 474], [599, 690], [976, 690]], "r_ergo": [[741, 523], [1114, 471]], "r_elec": [[404, 604], [747, 684], [159, 773]], "r_cam": [[461, 140], [568, 140], [794, 127], [557, 245], [970, 248], [175, 289], [844, 746], [1425, 474]], "r_caida": [[1382, 88], [287, 302], [784, 474], [1444, 616]]});
   var ZSVG = {
     tab:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#f4c430" stroke="#111" stroke-width="1.2"/><path d="M7 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="#111" stroke-width="1.6"/><rect x="5.5" y="9" width="9" height="7" rx="1.2" fill="#111"/></svg>',
     ihm:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2" fill="#fff" stroke="#e0303a" stroke-width="1.6"/><circle cx="10" cy="10" r="6" fill="#e0303a"/><circle cx="10" cy="10" r="3.8" fill="#fff"/><circle cx="10" cy="10" r="1.9" fill="#e0303a"/></svg>',
@@ -2080,9 +2082,10 @@ window.CIRCUITO_TEXTOS = {
   (function(){ var g = 'hsma'; ZC_LAYERS.forEach(function(L){ if(L.sec){ g = L.sec === 'Circulación' ? 'circ' : 'hsma'; } L.grp = g; if(g === 'hsma' && L.id && L.def !== false) L.def = true; }); })();
   function zcVis(L){ return zcOn && L.grp === zcMode && !!ZC_ON[L.id]; }
   /* Zona segura: cabina techada con barandas de proteccion a los costados y bolardos en las esquinas */
+  var zTarget = zcGroup;
   function zBox(x, y, z, sx, sy, sz, color, op){
     var m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshStandardMaterial({ color:lin(color), roughness:0.6, metalness:0.1, transparent:op != null, opacity:op == null ? 1 : op }));
-    m.position.set(x, y, z); m.castShadow = true; zcGroup.add(m);
+    m.position.set(x, y, z); m.castShadow = true; zTarget.add(m);
   }
   function cabina(px, py){
     var cx = X(px), cz = Z(py), w = 2.4, d = 2.4, h = 2.5, hw = w / 2, hd = d / 2;
@@ -2103,7 +2106,11 @@ window.CIRCUITO_TEXTOS = {
       zBox(cx + c[0], 0.75, cz + c[1], 0.24, 0.18, 0.24, 0x1b1b1b);
     });
   }
+  /* Zonas seguras de los choferes: son estructuras fijas, se ven siempre (en HSMA se pueden ocultar con su capa) */
+  var zsegGroup = new THREE.Group(); scene.add(zsegGroup);
+  zTarget = zsegGroup; ZR_MARK.zseg.forEach(function(p){ cabina(p[0], p[1]); }); zTarget = zcGroup;
   function zcRender(){
+    zsegGroup.visible = !(zcOn && zcMode === 'hsma' && !ZC_ON.zseg);
     while(zcGroup.children.length){
       var o = zcGroup.children[0]; zcGroup.remove(o);
       o.geometry.dispose(); o.material.dispose();
@@ -2117,7 +2124,6 @@ window.CIRCUITO_TEXTOS = {
         if(along) t.repeat.set(k, 1); else { t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; t.repeat.set(k, 1); }   /* una franja roja + una blanca cada 1 m */
         zPlane(r, t, 0xffffff, 0.95, 0.6 + (n++) * 0.012);
       });
-      if(L.id === 'zseg') ZR_MARK.zseg.forEach(function(p){ cabina(p[0], p[1]); });
       if(L.img && ZC_IMG[L.id]){
         var tex = zcTexture(L.id);
         if(zcReady[L.id]) zPlane(ZC_IMG[L.id].r, tex, 0xffffff, 1, 0.72 + (n++) * 0.012);
