@@ -701,8 +701,8 @@ window.CIRCUITO_TEXTOS = {
     { id:'mantenimiento', n:6, name:'Mantenimiento', color:0x5B7FC7,
       stat:'Carga de GLP · taller de zorras · taller · lavadero',
       rects:[[466,676,980,720]], tag:[760,716], more:[],
-      subs:[['Carga de GLP',498,694],['Taller de zorras',582,694],['Oficina taller',672,694],['Mantenimiento taller',780,694],['Lavadero AE',913,694],['Tanques GLP',530,800],['Estación de carga Levon (camión eléctrico)',591,768],['Estación de carga Haulotte',625,768]],
-      pins:[{t:'Carga de GLP',p:[498,694],h:13},{t:'Taller de zorras',p:[582,694]},{t:'Oficina taller',p:[672,694],h:13},{t:'Mantenimiento taller',p:[780,694]},{t:'Lavadero AE',p:[913,694]},{t:'Tanques GLP',p:[530,800]},{t:'Carga camión eléctrico · Levon',p:[591,768],h:8},{t:'Carga Haulotte',p:[625,768],h:6}] },
+      subs:[['Carga de GLP',498,694],['Taller de zorras',582,694],['Oficina taller',672,694],['Mantenimiento taller',780,694],['Lavadero AE',913,694],['Estac. autoelevadores (lavadero)',980,694],['Tanques GLP',530,800],['Estación de carga Levon (camión eléctrico)',591,768],['Estación de carga Haulotte',625,768]],
+      pins:[{t:'Carga de GLP',p:[498,694],h:13},{t:'Taller de zorras',p:[582,694]},{t:'Oficina taller',p:[672,694],h:13},{t:'Mantenimiento taller',p:[780,694]},{t:'Lavadero AE',p:[913,694]},{t:'Estac. autoelevadores',p:[980,694],h:6},{t:'Tanques GLP',p:[530,800]},{t:'Carga camión eléctrico · Levon',p:[591,768],h:8},{t:'Carga Haulotte',p:[625,768],h:6}] },
     { id:'scrap', n:7, name:'Isla de Scrap', color:0xCFCFCF,
       stat:'E05 · sector seco y sector húmedo',
       rects:[[1385,779,1437,865]], tag:[1411,845], more:[],
@@ -1626,6 +1626,14 @@ window.CIRCUITO_TEXTOS = {
     roofOn([866, 676, 960, 712], 5.2, 0x9fb4de);              /* lavadero: techado y abierto */
     for(var mx = 868; mx <= 958; mx += 30){ post(mx, 711, 5.2, 0.3, STEEL); }
     forklift(890, 694, -Math.PI / 2); forklift(930, 694, -Math.PI / 2);
+    /* Estacionamiento de autoelevadores al lado del lavadero, con la maquina de carga electrica y un fire ball */
+    [964, 975, 986, 997].forEach(function(x){ line(x, 680, x, 708, 0.3, 0xf2c200); });
+    line(964, 680, 997, 680, 0.3, 0xf2c200);
+    forklift(969.5, 694, -Math.PI / 2); forklift(991.5, 694, -Math.PI / 2);
+    pbox(solid, [978, 678, 983, 681.5], 0, 1.7, 0xf2b300);                   /* cargador electrico */
+    pbox(solid, [978, 681.5, 983, 682], 0.3, 1.2, 0x6b7078);
+    post(984.5, 679, 2.2, 0.12, 0xf2c200);                                      /* poste con el fire ball */
+    pbox(solid, [984, 679.6, 985, 680.4], 1.6, 0.6, 0xe53935);
     building([1000, 676, 1130, 712], 6, WALL2, byId.deposito.color);       /* horno reproceso */
     building([1180, 676, 1288, 712], 6, WALL2, byId.deposito.color);       /* PRI */
 
@@ -2002,7 +2010,7 @@ window.CIRCUITO_TEXTOS = {
     { sec:'Red de incendio' },
     { id:'hid', name:'Hidrantes (79)', icon:'hid', def:false },
     { id:'ext', name:'Extintores (110) · ABC rojo, BC azul, AK verde, F500 violeta', icon:'ext', def:false },
-    { id:'fball', name:'Fire ball (3)', icon:'fball', def:false },
+    { id:'fball', name:'Fire ball (4)', icon:'fball', def:false },
     { sec:'Tableros eléctricos' },
     { id:'tab', name:'Tableros eléctricos (77) · candado', icon:'tab', def:false },
     { sec:'Riesgos (sectorización)' },
@@ -2066,7 +2074,7 @@ window.CIRCUITO_TEXTOS = {
   /* F500: taller de zorras y carga del camion electrico */
   EXTINTORES.push([3, 588, 697, 'taller de zorras'], [3, 591, 771, 'carga camión eléctrico']);
   /* Fire ball: taller de zorras, robot de limpieza (abajo de la oficina de warehouse) y racks nuevos de la R (donde carga la reach) */
-  [[578, 692, 'taller de zorras'], [806, 347, 'robot de limpieza · abajo de la oficina WH'], [1323, 542, 'racks de la R · carga de la reach']]
+  [[578, 692, 'taller de zorras'], [806, 347, 'robot de limpieza · abajo de la oficina WH'], [1323, 542, 'racks de la R · carga de la reach'], [984, 683, 'estacionamiento de autoelevadores · máquina eléctrica']]
     .forEach(function(f){ addZTag('fball', 'zext', ZSVG.fball, f[0], f[1], 2.5, 'Fire ball · ' + f[2]); });
   EXTINTORES.forEach(function(e){ var t = EXT_TIPOS[e[0]]; addZTag('ext', 'zext', extSvg(t[1]), e[1], e[2], 2.5, 'Extintor ' + t[0] + (e[3] ? ' · ' + e[3] : '')); });
   HIDRANTES.forEach(function(h){ addZTag('hid', 'zhid', ZSVG.hid + '<span>' + h[0] + '</span>', h[1], h[2], 3, 'Hidrante ' + h[0]); });
