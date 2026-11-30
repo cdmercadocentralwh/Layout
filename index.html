@@ -1497,6 +1497,17 @@ window.CIRCUITO_TEXTOS = {
     pbox(solid, [585, 188, 588, 190.5], 0, 1.0, 0xb5462e);                      /* gabinete rojo chico */
     pbox(solid, [583.3, 191, 583.7, 201], 0.25, 0.9, 0x2f5fb3);                 /* cartel Check 360° */
     post(586, 203, 2.4, 0.1, 0xf2f2f2);                                          /* poste con señal */
+    /* Robot de limpieza abajo de la oficina de warehouse: gabinete beige, base de carga, robot gris oscuro con banderita naranja */
+    (function(){
+      var cx = X(806), cz = Z(344.5);
+      solid.add(cx, 1.1, cz, 0.8, 2.2, 0.5, 0, 0xd8cdb4);                   /* gabinete */
+      solid.add(cx, 1.25, cz + 0.27, 0.22, 0.22, 0.05, 0, 0xe53935);         /* fire ball */
+      solid.add(cx, 0.35, cz + 0.45, 0.5, 0.7, 0.4, 0, 0x3a3d42);            /* base de carga */
+      solid.add(cx, 0.32, cz + 1.25, 0.85, 0.55, 1.05, 0, 0x2b2e33);         /* robot */
+      solid.add(cx, 0.62, cz + 1.2, 0.5, 0.06, 0.35, 0, 0x4a6b8a);           /* pantalla */
+      solid.add(cx + 0.33, 1.05, cz + 1.0, 0.03, 1.0, 0.03, 0, 0x1b1b1b);     /* mastil */
+      solid.add(cx + 0.33, 1.45, cz + 1.12, 0.02, 0.22, 0.24, 0, 0xff6a1a);   /* banderita */
+    })();
     /* cerco del predio OL */
     outline([164, 28, 329, 163], 0.3, 0xcfd4dc);
 
