@@ -23,7 +23,11 @@ html.gate-lock body{overflow:hidden!important}
 #gate-out{position:fixed;right:10px;bottom:10px;z-index:2147482000;padding:5px 10px;border-radius:999px;border:1px solid #444;background:rgba(20,20,20,.85);color:#bbb;font:12px system-ui,sans-serif;cursor:pointer}
 html.gate-lock #gate-out{display:none}
 </style>
-<script>document.documentElement.classList.add('gate-lock');</script>
+<script>
+/* Acceso libre temporal (para la tele) hasta el jueves 3/12/2026 17:30. Despues vuelve a pedir la clave solo. */
+window.GATE_LIBRE = Date.now() < new Date('2026-12-03T17:30:00-03:00').getTime();
+if(!window.GATE_LIBRE) document.documentElement.classList.add('gate-lock');
+</script>
 <div id="gate" hidden>
   <form class="g-card" id="gate-form" autocomplete="on">
     <small>CD MERCADO CENTRAL</small>
@@ -41,6 +45,7 @@ html.gate-lock #gate-out{display:none}
 (function(){
   var URL_='https://chwxnahvdpufcuyjpocj.supabase.co', KEY='sb_publishable_4uRwwSKwjzv5T84NF2PZ-Q_-9O__I_B';
   var g=document.getElementById('gate');
+  if(window.GATE_LIBRE){ g.hidden=true; document.getElementById('gate-out').hidden=true; return; }
   var sb=window.supabase&&window.supabase.createClient?window.supabase.createClient(URL_,KEY):null;
   function esAdm(s){ var e=(s&&s.user&&s.user.email)||''; return !!s && !/^(?!administrador@)[^@]+@personal\.local$/i.test(e); }
   function abrir(){document.documentElement.classList.remove('gate-lock');g.hidden=true;}
@@ -1959,7 +1964,8 @@ window.CIRCUITO_TEXTOS = {
   };
   ZSVG.hid = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x=".5" y=".5" width="15" height="15" rx="3" fill="#c62828"/><rect x="5" y="1.2" width="6" height="2" rx="1" fill="#fff"/><path d="M4.3 4.2h7.4v2H4.3z" fill="#fff"/><path d="M5 6.2h6v6.6H5z" fill="#ffcdd2" stroke="#fff" stroke-width=".8"/><path d="M2.4 7.6h2.6v2.6H2.4zM11 7.6h2.6v2.6H11z" fill="#fff"/><path d="M3.8 12.8h8.4v2H3.8z" fill="#fff"/></svg>';
   function extSvg(c){ return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x=".5" y=".5" width="15" height="15" rx="3" fill="' + c + '" stroke="#fff" stroke-width="1"/><path d="M6.4 2.6h3v1.4h-3z" fill="#fff"/><path d="M9.4 3.3h2.4l.8 1.4" fill="none" stroke="#fff" stroke-width="1"/><rect x="5.6" y="4.4" width="4.6" height="9.4" rx="1.6" fill="#fff"/></svg>'; }
-  var EXT_TIPOS = [['ABC', '#d32f2f'], ['BC', '#1e88e5'], ['AK', '#2e9d4a']];
+  var EXT_TIPOS = [['ABC', '#d32f2f'], ['BC', '#1e88e5'], ['AK', '#2e9d4a'], ['F500', '#7b1fa2']];
+  ZSVG.fball = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.4" r="6.6" fill="#e53935" stroke="#fff" stroke-width="1.1"/><path d="M3.2 7.2h9.6" stroke="#fff" stroke-width="1"/><path d="M8.2 9.2c1.6 1 1.4 2.8 0 3.3-1.6-.4-1.9-2 0-3.3z" fill="#ffd54f"/></svg>';
   ZSVG.ext = extSvg('#d32f2f');
   ZSVG.r_gas = '<svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.2 21 19H1L11 1.2z" fill="#f4c430" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.2 16.4l6.4-4.2" stroke="#111" stroke-width="2.2" stroke-linecap="round"/><path d="M12.4 12.3l1.3-.9" stroke="#111" stroke-width="1" stroke-linecap="round"/><path d="M8.4 12.6 6.6 10.6M9.6 11.6 8.8 8.8M10.8 11.4l.6-2.8M8 13.6l-2.6-.6" stroke="#111" stroke-width=".9" stroke-linecap="round"/><path d="M15.4 17c-1.4 0-2-1-1.6-2.1.3-.8 1-1.1 1-2 .9.6 1.9 1.6 1.9 2.6 0 .9-.6 1.5-1.3 1.5z" fill="#111"/><path d="M13.6 17.6h3.6" stroke="#111" stroke-width=".8"/></svg>';
   var ZC_LAYERS = [
@@ -1984,7 +1990,8 @@ window.CIRCUITO_TEXTOS = {
     { id:'dea', name:'Desfibriladores', icon:'dea' },
     { sec:'Red de incendio' },
     { id:'hid', name:'Hidrantes (79)', icon:'hid', def:false },
-    { id:'ext', name:'Extintores (108) · ABC rojo, BC azul, AK verde', icon:'ext', def:false },
+    { id:'ext', name:'Extintores (110) · ABC rojo, BC azul, AK verde, F500 violeta', icon:'ext', def:false },
+    { id:'fball', name:'Fire ball (3)', icon:'fball', def:false },
     { sec:'Tableros eléctricos' },
     { id:'tab', name:'Tableros eléctricos (77) · candado', icon:'tab', def:false },
     { sec:'Riesgos (sectorización)' },
@@ -2045,7 +2052,12 @@ window.CIRCUITO_TEXTOS = {
   var HIDRANTES = [[1,275,190],[2,409,185],[3,436,394],[4,436,496],[5,436,600],[6,326,212],[7,362,162],[8,228,145],[9,323,114],[10,677,91],[11,795,61],[12,798,138],[13,1004,61],[14,1125,193],[15,1208,156],[16,1209,205],[17,1309,196],[18,1410,161],[19,1454,63],[20,1287,108],[21,1338,290],[22,1370,387],[23,1370,513],[24,1336,435],[25,1336,499],[26,1336,568],[27,1336,656],[28,1158,656],[29,1240,568],[30,1132,561],[31,1032,561],[32,939,561],[33,939,476],[34,1032,476],[35,1132,476],[36,1239,482],[37,1240,352],[38,1240,292],[39,1132,345],[40,1132,289],[41,1032,345],[42,1032,289],[43,939,345],[44,939,289],[45,823,345],[46,823,289],[47,823,476],[48,823,561],[49,732,561],[50,732,476],[51,732,345],[52,732,289],[53,630,289],[54,630,345],[55,630,476],[56,630,561],[57,520,564],[58,520,478],[59,520,348],[60,520,290],[61,446,290],[62,447,348],[63,451,478],[64,451,537],[65,462,653],[66,538,724],[67,608,653],[68,760,656],[69,863,656],[70,974,659],[71,1350,757],[72,1160,724],[73,984,724],[74,280,498],[75,284,648],[76,320,668],[77,291,807],[78,244,860],[79,1151,84]];
   /* Extintores: [tipo (0 ABC, 1 BC, 2 AK), x, y] en pixeles del plano (ubicación aproximada, tomada del plano de extintores) */
   var EXTINTORES = [[0,1383,61],[0,1356,63],[0,1404,63],[0,1381,139],[0,1175,145],[0,1418,146],[0,1261,148],[0,351,173],[0,399,173],[0,409,173],[0,439,173],[0,210,187],[0,259,189],[0,310,189],[0,1173,192],[0,1264,197],[0,1378,205],[0,1406,204],[0,317,209],[0,442,291],[0,530,291],[0,632,290],[0,733,291],[0,834,291],[0,934,291],[0,1034,291],[0,1135,291],[0,1235,291],[0,1336,291],[0,338,389],[0,632,351],[0,442,351],[0,530,351],[0,735,351],[0,835,351],[0,936,351],[0,1036,351],[0,1137,351],[0,1237,351],[0,1338,351],[0,306,425],[0,324,430],[0,309,450],[0,325,449],[0,436,430],[0,324,492],[0,276,508],[0,431,460],[0,435,474],[0,1239,474],[0,1138,476],[0,442,476],[0,533,477],[0,634,477],[0,736,477],[0,837,477],[0,936,477],[0,1037,477],[0,1339,477],[0,435,510],[0,273,591],[0,442,548],[0,530,548],[0,632,548],[0,735,548],[0,836,548],[0,936,548],[0,1037,548],[0,1239,548],[0,1340,548],[0,435,564],[0,322,648],[0,1358,603],[0,435,613],[0,435,657],[0,473,666],[0,505,667],[0,654,667],[0,683,665],[0,945,667],[0,1339,667],[0,915,668],[0,1248,669],[0,276,707],[0,1013,672],[0,1036,673],[0,1153,671],[0,690,687],[0,698,687],[0,510,688],[0,324,753],[0,711,768],[0,741,775],[0,591,778],[0,1414,779],[0,1332,786],[0,1340,791],[0,480,798],[0,1356,798],[0,418,819],[0,1382,811],[0,276,829],[0,1370,832],[0,326,859],[0,328,891],[1,395,189],[1,435,486],[2,435,498]];
-  EXTINTORES.forEach(function(e){ var t = EXT_TIPOS[e[0]]; addZTag('ext', 'zext', extSvg(t[1]), e[1], e[2], 2.5, 'Extintor ' + t[0]); });
+  /* F500: taller de zorras y carga del camion electrico */
+  EXTINTORES.push([3, 588, 697, 'taller de zorras'], [3, 591, 771, 'carga camión eléctrico']);
+  /* Fire ball: taller de zorras, robot de limpieza (abajo de la oficina de warehouse) y racks nuevos de la R (donde carga la reach) */
+  [[578, 692, 'taller de zorras'], [806, 347, 'robot de limpieza · abajo de la oficina WH'], [1323, 542, 'racks de la R · carga de la reach']]
+    .forEach(function(f){ addZTag('fball', 'zext', ZSVG.fball, f[0], f[1], 2.5, 'Fire ball · ' + f[2]); });
+  EXTINTORES.forEach(function(e){ var t = EXT_TIPOS[e[0]]; addZTag('ext', 'zext', extSvg(t[1]), e[1], e[2], 2.5, 'Extintor ' + t[0] + (e[3] ? ' · ' + e[3] : '')); });
   HIDRANTES.forEach(function(h){ addZTag('hid', 'zhid', ZSVG.hid + '<span>' + h[0] + '</span>', h[1], h[2], 3, 'Hidrante ' + h[0]); });
   ZC_MARK.pe.forEach(function(p){
     addZTag('pe', 'zpe', ZSVG.pe + '<span><b>' + p[0] + '</b>' + (p[1] ? ' · ' + p[1] : '') + '</span>', p[2], p[3], 6, 'Punto de encuentro ' + p[0]);
